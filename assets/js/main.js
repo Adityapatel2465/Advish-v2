@@ -23,6 +23,14 @@
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
+    /* close when tapping outside the menu, when theme.js asks, and when coming back to a page with Back */
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      var path = e.composedPath ? e.composedPath() : [e.target];          /* the button swaps its icon, so use the original path */
+      if (path.indexOf(nav) < 0 && path.indexOf(toggle) < 0) setMenu(false);
+    });
+    document.addEventListener('advish:closemenu', function () { setMenu(false); });
+    window.addEventListener('pageshow', function () { setMenu(false); });
   }
 
   /* Reveal on scroll */
